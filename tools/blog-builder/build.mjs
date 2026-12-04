@@ -36,6 +36,8 @@ const BLOG_INDEX = resolve(SITE_ROOT, 'blog.html');
 
 const GH_BLOB = 'https://github.com/Ylianst/HTCommander/blob/main/docs/blogs';
 const GH_DOCS = 'https://github.com/Ylianst/HTCommander/blob/main/docs';
+// Keep unapproved support off the public site, including on rebuilds.
+const UNPUBLISHED = new Set(['android-auto-support']);
 
 marked.setOptions({ gfm: true, breaks: false });
 
@@ -429,6 +431,11 @@ async function main() {
   const readmePath = join(SRC_DIR, 'README.md');
   const sections = existsSync(readmePath)
     ? parseReadme(await readFile(readmePath, 'utf8'))
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) => !UNPUBLISHED.has(item.slug)),
+      }))
+      .filter((section) => section.items.length)
     : [];
 
   // Map each slug to the section it belongs to, for the post's eyebrow.
@@ -437,7 +444,8 @@ async function main() {
     for (const it of sec.items) sectionOf.set(it.slug, sec.name);
 
   const files = (await readdir(SRC_DIR))
-    .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
+    .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md' &&
+      !UNPUBLISHED.has(f.replace(/\.md$/, '')))
     .sort();
 
   let built = 0;

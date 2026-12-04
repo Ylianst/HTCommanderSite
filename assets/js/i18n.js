@@ -42,7 +42,6 @@
     "features.html": ["de","es","fr","hi","it","ja","pl","zh"],
     "features/address-book.html": ["de","es","fr","hi","it","ja","pl","zh"],
     "features/agwpe.html": ["de","es","fr","hi","it","ja","pl","zh"],
-    "features/android-auto.html": ["de","es","fr","hi","it","ja","pl","zh"],
     "features/aprs.html": ["de","es","fr","hi","it","ja","pl","zh"],
     "features/bbs.html": ["de","es","fr","hi","it","ja","pl","zh"],
     "features/bluetooth-audio.html": ["de","es","fr","hi","it","ja","pl","zh"],

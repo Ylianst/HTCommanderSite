@@ -26,6 +26,11 @@ It will:
 4. Regenerate `HTCommanderSite/blog.html` (the card index) from the posts'
    `README.md` — sections, order and blurbs all come from that file.
 
+Posts in the builder's `UNPUBLISHED` set are excluded from both page generation
+and the index. Android Auto support is excluded pending approval. Its feature
+guide is also omitted from `i18n/config.json`; restore the English guide and
+catalog before adding it back after approval.
+
 Then run the image optimizer (`npm run build` in `tools/image-optimizer`) so the
 post images are served as resized AVIF/WebP. A fresh blog build writes plain
 `<img>` tags, and the optimizer converts them again.
